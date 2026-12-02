@@ -1,0 +1,17 @@
+start: constant_decl* dictionary
+
+constant_decl: NAME "<-" value ";"
+
+?value: NUMBER                   -> number
+      | constant_ref
+      | dictionary
+
+constant_ref: "#[" NAME "]"
+dictionary: "dict" "(" [pair ("," pair)* [","]] ")"
+pair: NAME "=" value
+
+%import common.WS
+%ignore WS
+%import common.SIGNED_INT -> NUMBER
+NAME: /[a-z][a-z0-9_]*/
+%ignore /(?s:\/\*.*?\*\/)/
